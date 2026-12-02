@@ -3,6 +3,12 @@
   "name": "Codeforces Weakness Report",
   "version": "1.0.2",
   "description": "See your weakest Codeforces tags, an estimated level per tag, and what to solve next, right on your profile page.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "cf-weakness-report@abbad-mesbah",
+      "strict_min_version": "115.0"
+    }
+  },
   "permissions": [
     "storage"
   ],
