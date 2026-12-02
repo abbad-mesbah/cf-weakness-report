@@ -2,7 +2,8 @@
 (function () {
   'use strict';
 
-  var C = window.CFWeak, D = window.CFWeakData;
+  var G = (typeof globalThis !== 'undefined') ? globalThis : window;
+  var C = G.CFWeak || window.CFWeak, D = G.CFWeakData || window.CFWeakData;
   if (!C || !D) return;
 
   var m = location.pathname.match(/^\/profile\/([^\/?#]+)/);
@@ -196,5 +197,10 @@
     return true;
   }
 
-  if (!mount()) document.addEventListener('DOMContentLoaded', mount, { once: true });
+  if (!mount()) {
+    var tries = 0;
+    var iv = setInterval(function () {
+      if (mount() || ++tries > 100) clearInterval(iv);
+    }, 100);
+  }
 })();
